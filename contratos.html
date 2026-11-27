@@ -1520,8 +1520,8 @@
 <script src="https://unpkg.com/docxtemplater@3.50.0/build/docxtemplater.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="js/cuv-parser.js?v=20261028T161839136537Z"></script>
-<script src="js/contrato-templates.js?v=20261029-firmas-casado-1" onerror="console.warn('[Contratos] contrato-templates.js no encontrado — generación de contratos no disponible')"></script>
-<script src="js/generador-contratos.js?v=20261028T161839136537Z"></script>
+<script src="js/contrato-templates.js?v=20261127-firma-dilileg" onerror="console.warn('[Contratos] contrato-templates.js no encontrado — generación de contratos no disponible')"></script>
+<script src="js/generador-contratos.js?v=20261127-firma-dilileg"></script>
 <script>
 /* ════════════════════════════════════════════════════════════════
    CONTRATOS — lógica principal
@@ -5009,7 +5009,7 @@ async function ejecutarValidacionCompleta(){
 
     var domicilio = (document.getElementById('genDomicilio').value||'').trim().toUpperCase();
     if(domicilio !== 'QUITO' && domicilio !== 'GUAYAQUIL'){
-      errorEl.textContent = 'Selecciona Quito o Guayaquil para asignar el pie de firma del intermediario.';
+      errorEl.textContent = 'Selecciona Quito o Guayaquil como domicilio.';
       errorEl.style.display = 'block';
       document.getElementById('genDomicilio').focus();
       return;

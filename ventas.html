@@ -738,10 +738,36 @@ function togglePass(inputId, btn){
 }
 
 // ── Utilidades ───────────────────────────────────────────────────
-function toUpperInPlace(el){ el.value = String(el.value || '').toUpperCase(); }
+const uppercaseBoundInputs = new WeakSet();
+const uppercaseComposingInputs = new WeakSet();
+function toUpperInPlace(el){
+  if(uppercaseComposingInputs.has(el)) return;
+  const original = String(el.value || '');
+  const upper = original.toUpperCase();
+  if(original === upper) return;
+  const start = el.selectionStart, end = el.selectionEnd;
+  const direction = el.selectionDirection, scrollLeft = el.scrollLeft;
+  el.value = upper;
+  if(start !== null && end !== null){
+    // Algunas letras cambian de longitud al pasar a mayúsculas (ß → SS).
+    el.setSelectionRange(original.slice(0, start).toUpperCase().length,
+      original.slice(0, end).toUpperCase().length, direction || 'none');
+    el.scrollLeft = scrollLeft;
+  }
+}
 function bindUppercaseInputs(scope=document){
   scope.querySelectorAll('input[type="text"]').forEach(inp => {
-    inp.addEventListener('input', () => toUpperInPlace(inp));
+    if(uppercaseBoundInputs.has(inp)) return;
+    uppercaseBoundInputs.add(inp);
+    inp.addEventListener('compositionstart', () => uppercaseComposingInputs.add(inp));
+    inp.addEventListener('compositionend', () => {
+      uppercaseComposingInputs.delete(inp);
+      toUpperInPlace(inp);
+      inp.dispatchEvent(new Event('input', { bubbles:true }));
+    });
+    inp.addEventListener('input', event => {
+      if(!event.isComposing) toUpperInPlace(inp);
+    });
     toUpperInPlace(inp);
   });
 }
@@ -786,28 +812,26 @@ function bindDocRow(tr){
 }
 
 function maybeAutofillObservation(tr, preserveExisting){
+  // Escribir o recuperar un borrador conserva también una observación vacía.
+  // Las sugerencias se aplican cuando se cambia el estado, no en cada tecla.
+  if(preserveExisting) return;
   const docName = normalizeValue(tr.cells[0].querySelector('input').value);
   const status  = normalizeValue(tr.cells[1].querySelector('select').value);
   const obsInput = tr.cells[3].querySelector('input');
   const currentObs = normalizeValue(obsInput.value);
 
   if(status==='FIDEVAL'){
-    if(!preserveExisting || currentObs==='' || currentObs==='REGULARIZA FIDEVAL ()'){
-      obsInput.value = 'REGULARIZA FIDEVAL ()';
-    }
+    obsInput.value = 'REGULARIZA FIDEVAL ()';
     return;
   }
   if(status==='CORRECTO' && AUTO_OBS[docName]){
-    if(!preserveExisting || currentObs==='' || currentObs==='REGULARIZA FIDEVAL ()'){
-      obsInput.value = AUTO_OBS[docName];
-    }
+    obsInput.value = AUTO_OBS[docName];
   }
-  if(status!=='CORRECTO' && status!=='FIDEVAL' && !preserveExisting){
+  if(status!=='CORRECTO'){
     if(currentObs==='REGULARIZA FIDEVAL ()' || Object.values(AUTO_OBS).includes(currentObs)){
       obsInput.value = '';
     }
   }
-  toUpperInPlace(obsInput);
 }
 
 function updateDocRowStyle(tr, preserveExistingObs){

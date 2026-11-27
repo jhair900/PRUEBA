@@ -99,7 +99,7 @@
   .pag-doc-header td{
     background:var(--dark);padding:9px 12px;vertical-align:middle;
   }
-  #pagosLogoImg{
+  .pagos-doc-logo{
     height:38px;display:none;object-fit:contain;
     filter:brightness(0) invert(1);vertical-align:middle;
   }
@@ -336,7 +336,7 @@
   .auto-alert-btn:hover{background:var(--brand-dark);}
 
   /* ── Captura ── */
-  #captureArea{overflow:hidden;}
+  #captureArea,.capture-clone{overflow:hidden;}
   .capture-clone{
     position:fixed;left:-99999px;top:0;
     width:1280px;background:#fff;z-index:-1;
@@ -364,19 +364,19 @@
   }
 
   /* COLORES MANUALES */
-  #dictamenVal.dict-verde{background:#dcfce7!important;color:#166534!important;}
-  #dictamenVal.dict-verde input{color:#166534!important;font-weight:800!important;}
-  #dictamenVal.dict-amarillo{background:#fef9c3!important;color:#854d0e!important;}
-  #dictamenVal.dict-amarillo input{color:#854d0e!important;font-weight:800!important;}
-  #dictamenVal.dict-rojo{background:#fee2e2!important;color:#991b1b!important;}
-  #dictamenVal.dict-rojo input{color:#991b1b!important;font-weight:800!important;}
-  #dictamenVal .cbtn.on{border-color:#374151;}
-    #riskVal.row-verde{background:transparent!important;color:#166534!important;font-weight:800!important;}
-  #riskVal.row-verde input{color:#166534!important;font-weight:800!important;}
-  #riskVal.row-amarillo{background:transparent!important;color:#ca8a04!important;font-weight:800!important;}
-  #riskVal.row-amarillo input{color:#ca8a04!important;font-weight:800!important;}
-  #riskVal.row-rojo{background:transparent!important;color:#991b1b!important;font-weight:800!important;}
-  #riskVal.row-rojo input{color:#991b1b!important;font-weight:800!important;}
+  .pago-dictamen.dict-verde{background:#dcfce7!important;color:#166534!important;}
+  .pago-dictamen.dict-verde input{color:#166534!important;font-weight:800!important;}
+  .pago-dictamen.dict-amarillo{background:#fef9c3!important;color:#854d0e!important;}
+  .pago-dictamen.dict-amarillo input{color:#854d0e!important;font-weight:800!important;}
+  .pago-dictamen.dict-rojo{background:#fee2e2!important;color:#991b1b!important;}
+  .pago-dictamen.dict-rojo input{color:#991b1b!important;font-weight:800!important;}
+  .pago-dictamen .cbtn.on{border-color:#374151;}
+    .pago-riesgo.row-verde{background:transparent!important;color:#166534!important;font-weight:800!important;}
+  .pago-riesgo.row-verde input{color:#166534!important;font-weight:800!important;}
+  .pago-riesgo.row-amarillo{background:transparent!important;color:#ca8a04!important;font-weight:800!important;}
+  .pago-riesgo.row-amarillo input{color:#ca8a04!important;font-weight:800!important;}
+  .pago-riesgo.row-rojo{background:transparent!important;color:#991b1b!important;font-weight:800!important;}
+  .pago-riesgo.row-rojo input{color:#991b1b!important;font-weight:800!important;}
   .row-verde{background:#166534!important;color:#fff!important;}
   .row-verde input{color:#fff!important;}
   .row-amarillo{background:#ca8a04!important;color:#fff!important;}
@@ -448,7 +448,7 @@
 
         <!-- Cabecera: logo + módulo -->
         <tr class="pag-doc-header">
-          <td style="width:34%;"><img id="pagosLogoImg" alt="AUTOCOR"></td>
+          <td style="width:34%;"><img id="pagosLogoImg" class="pagos-doc-logo" alt="AUTOCOR"></td>
           <td colspan="3" class="pag-title-cell">Pagos · Control Legal</td>
         </tr>
         <!-- Info: realizado por + responsable(s) -->
@@ -461,11 +461,11 @@
         <tr><th colspan="4" class="top-dark"><input id="depTitle" class="center" type="text" autocomplete="off" value="DEPARTAMENTO DE MESA DE CONTROL LEGAL - AUTOCOR"></th></tr>
         <tr>
           <td class="dictamen-label">DICTAMEN LEGAL FINAL:</td>
-          <td colspan="3" class="dictamen-value" id="dictamenVal"><input id="dictamenValue" class="center" type="text" autocomplete="off" value="REVISIÓN MANUAL"><span style="display:inline-flex;align-items:center;margin-left:8px;"><span class="cbtn on" style="background:#e5e7eb;" onclick="setColor3('')"></span><span class="cbtn" style="background:#86efac;" onclick="setColor3('dict-verde')"></span><span class="cbtn" style="background:#fde68a;" onclick="setColor3('dict-amarillo')"></span><span class="cbtn" style="background:#fca5a5;" onclick="setColor3('dict-rojo')"></span></span></td>
+          <td colspan="3" class="dictamen-value pago-dictamen" id="dictamenVal"><input id="dictamenValue" class="center" type="text" autocomplete="off" value="REVISIÓN MANUAL"><span style="display:inline-flex;align-items:center;margin-left:8px;"><span class="cbtn on" style="background:#e5e7eb;" onclick="setColor3('')"></span><span class="cbtn" style="background:#86efac;" onclick="setColor3('dict-verde')"></span><span class="cbtn" style="background:#fde68a;" onclick="setColor3('dict-amarillo')"></span><span class="cbtn" style="background:#fca5a5;" onclick="setColor3('dict-rojo')"></span></span></td>
         </tr>
         <tr>
           <td class="dictamen-label" id="riskTh">CLASIFICACIÓN DE RIESGO:</td>
-          <td colspan="3" class="dictamen-value" id="riskVal"><input id="riskTitle" class="center" type="text" autocomplete="off" value="BAJO - SIN NOVEDADES"><span style="display:inline-flex;align-items:center;margin-left:8px;"><span class="cbtn on" style="background:#374151;" onclick="setColor2('')"></span><span class="cbtn" style="background:#16a34a;" onclick="setColor2('row-verde')"></span><span class="cbtn" style="background:#ca8a04;" onclick="setColor2('row-amarillo')"></span><span class="cbtn" style="background:#dc2626;" onclick="setColor2('row-rojo')"></span></span></td>
+          <td colspan="3" class="dictamen-value pago-riesgo" id="riskVal"><input id="riskTitle" class="center" type="text" autocomplete="off" value="BAJO - SIN NOVEDADES"><span style="display:inline-flex;align-items:center;margin-left:8px;"><span class="cbtn on" style="background:#374151;" onclick="setColor2('')"></span><span class="cbtn" style="background:#16a34a;" onclick="setColor2('row-verde')"></span><span class="cbtn" style="background:#ca8a04;" onclick="setColor2('row-amarillo')"></span><span class="cbtn" style="background:#dc2626;" onclick="setColor2('row-rojo')"></span></span></td>
         </tr>
 
         <tr>
@@ -604,6 +604,9 @@ const AUTO_OBS = {
 };
 
 let supportPrints = [];
+const formularioPago = document.getElementById('captureArea');
+// Confirmación de esta pestaña, separada del borrador y de los archivos locales.
+let pagoPendienteDeExportar = null;
 let pagosCreador = '';
 let pagosHistorial = [];
 let pagosIsExisting = false;
@@ -726,13 +729,37 @@ function setStatus(msg, isError=false, isOk=false){
   if(meta) meta.textContent = msg;
 }
 
+const uppercaseBoundInputs = new WeakSet();
+const uppercaseComposingInputs = new WeakSet();
 function toUpperInPlace(el){
-  el.value = String(el.value || '').toUpperCase();
+  if(uppercaseComposingInputs.has(el)) return;
+  const original = String(el.value || '');
+  const upper = original.toUpperCase();
+  if(original === upper) return;
+  const start = el.selectionStart, end = el.selectionEnd;
+  const direction = el.selectionDirection, scrollLeft = el.scrollLeft;
+  el.value = upper;
+  if(start !== null && end !== null){
+    // Algunas letras cambian de longitud al pasar a mayúsculas (ß → SS).
+    el.setSelectionRange(original.slice(0, start).toUpperCase().length,
+      original.slice(0, end).toUpperCase().length, direction || 'none');
+    el.scrollLeft = scrollLeft;
+  }
 }
 
 function bindUppercaseInputs(scope=document){
   scope.querySelectorAll('input[type="text"]').forEach(inp => {
-    inp.addEventListener('input', () => toUpperInPlace(inp));
+    if(uppercaseBoundInputs.has(inp)) return;
+    uppercaseBoundInputs.add(inp);
+    inp.addEventListener('compositionstart', () => uppercaseComposingInputs.add(inp));
+    inp.addEventListener('compositionend', () => {
+      uppercaseComposingInputs.delete(inp);
+      toUpperInPlace(inp);
+      inp.dispatchEvent(new Event('input', { bubbles:true }));
+    });
+    inp.addEventListener('input', event => {
+      if(!event.isComposing) toUpperInPlace(inp);
+    });
     toUpperInPlace(inp);
   });
 }
@@ -848,32 +875,28 @@ function bindValidationRow(tr, tbodyId){
 }
 
 function maybeAutofillObservation(tr, preserveExisting){
+  // Escribir o recuperar un borrador conserva también una observación vacía.
+  // Las sugerencias se aplican cuando se cambia el estado, no en cada tecla.
+  if(preserveExisting) return;
   const docName = normalizeValue(tr.cells[0].querySelector('input').value);
   const status = normalizeValue(tr.cells[1].querySelector('select').value);
   const obsInput = tr.cells[3].querySelector('input');
   const currentObs = normalizeValue(obsInput.value);
 
   if(status === 'FIDEVAL'){
-    const base = 'REGULARIZA FIDEVAL ()';
-    if(!preserveExisting || currentObs === '' || currentObs === 'REGULARIZA FIDEVAL' || currentObs === 'REGULARIZA FIDEVAL ()'){
-      obsInput.value = base;
-    }
+    obsInput.value = 'REGULARIZA FIDEVAL ()';
     return;
   }
 
   if(status === 'CORRECTO' && AUTO_OBS[docName]){
-    if(!preserveExisting || currentObs === '' || currentObs === 'REGULARIZA FIDEVAL ()'){
-      obsInput.value = AUTO_OBS[docName];
-    }
+    obsInput.value = AUTO_OBS[docName];
   }
 
-  if(status !== 'CORRECTO' && status !== 'FIDEVAL' && !preserveExisting){
+  if(status !== 'CORRECTO'){
     if(currentObs === 'REGULARIZA FIDEVAL ()' || Object.values(AUTO_OBS).includes(currentObs)){
       obsInput.value = '';
     }
   }
-
-  toUpperInPlace(obsInput);
 }
 
 function updateDocRowStyle(tr, preserveExistingObs){
@@ -930,7 +953,7 @@ function deshacerUltimaFila(){
 function agregarFilaValidacion(tbodyId){ addValRow(tbodyId, ['','','']); }
 
 function tableRowsToDataDocs(){
-  return [...document.querySelectorAll('#tbodyDocs tr')].map(tr => ({
+  return [...formularioPago.querySelector('#tbodyDocs').rows].map(tr => ({
     a: tr.cells[0].querySelector('input').value,
     b: tr.cells[1].querySelector('select').value,
     c: tr.cells[3].querySelector('input').value
@@ -938,7 +961,7 @@ function tableRowsToDataDocs(){
 }
 
 function tableRowsToDataVal(tbodyId){
-  return [...document.querySelectorAll(`#${tbodyId} tr`)].map(tr => ({
+  return [...formularioPago.querySelector(`#${tbodyId}`).rows].map(tr => ({
     a: tr.cells[0].querySelector('input').value,
     b: tr.cells[1].querySelector('select').value,
     c: tr.cells[2].querySelector('input').value
@@ -954,15 +977,17 @@ function obtenerDatosPago(){
   const creador = historial[0] || normalizeUserTag(currentUser);
   const editor  = historial.length > 1 ? historial[historial.length - 1] : '';
 
+  const field = id => formularioPago.querySelector('#' + id);
+  const color = (id, classes) => classes.find(c => field(id).classList.contains(c)) || '';
   return {
-    depTitle: depTitle.value,
-    riskTitle: riskTitle.value,
-    dictColor: (document.getElementById('dictamenVal') ? (['dict-verde','dict-amarillo','dict-rojo'].find(c=>document.getElementById('dictamenVal').classList.contains(c))||'') : ''),
-    riskColor: (document.getElementById('riskVal') ? (document.getElementById('riskVal').classList.contains('row-verde') ? 'row-verde' : document.getElementById('riskVal').classList.contains('row-amarillo') ? 'row-amarillo' : document.getElementById('riskVal').classList.contains('row-rojo') ? 'row-rojo' : '') : ''),
-    placaValue: placaValue.value,
-    responsableValue: responsableValue.value,
-    clienteValue: clienteValue.value,
-    dictamenValue: dictamenValue.value,
+    depTitle: field('depTitle').value,
+    riskTitle: field('riskTitle').value,
+    dictColor: color('dictamenVal', ['dict-verde','dict-amarillo','dict-rojo']),
+    riskColor: color('riskVal', ['row-verde','row-amarillo','row-rojo']),
+    placaValue: field('placaValue').value,
+    responsableValue: field('responsableValue').value,
+    clienteValue: field('clienteValue').value,
+    dictamenValue: field('dictamenValue').value,
     asesorCreador: creador,
     asesorEditor: editor,
     historialUsuarios: historial,
@@ -980,15 +1005,7 @@ async function apiCall(action, payload = {}, opts = {auth:true}) {
   return AutoCorApi.postJson(API_URL, body, { context: action });
 }
 
-async function guardarCuadroEnLinea(){
-  requireUser();
-  const placa = normalizeValue(document.getElementById('placaValue').value);
-  if(!placa){
-    throw new Error('Debes ingresar la placa antes de guardar.');
-  }
-  document.getElementById('placaValue').value = placa;
-  const data = obtenerDatosPago();
-  const resp = await apiCall('savePago', { data });
+function aplicarPagoGuardado(resp){
   // Actualizar estado local desde la respuesta autoritativa del servidor
   if(resp && resp.data){
     pagosHistorial = uniqueUserList(resp.data.historialUsuarios || [resp.data.asesorCreador, resp.data.asesorEditor]);
@@ -996,7 +1013,12 @@ async function guardarCuadroEnLinea(){
     pagosIsExisting = true;
     actualizarInfoHeader();
   }
-  return placa;
+}
+
+function firmaDatosGuardadosPago(data){
+  // El servidor puede cambiar el historial tras guardar. Los prints son sólo de exportación.
+  const { asesorCreador, asesorEditor, historialUsuarios, ...campos } = data;
+  return JSON.stringify(campos);
 }
 
 function cargarFormularioPago(data){
@@ -1332,52 +1354,64 @@ function dataURLtoBlob(dataurl) {
   return new Blob([u8arr], {type:mime});
 }
 
-function buildCaptureClone(){
-  const source = document.getElementById('captureArea');
-
-  // Leer valores actuales de selects e inputs ANTES de clonar
-  const selectVals = [];
-  source.querySelectorAll('select').forEach(s => selectVals.push(s.value));
-  const inputVals = [];
-  source.querySelectorAll('input').forEach(i => inputVals.push(i.value));
-
-  const clone = source.cloneNode(true);
-  clone.id = 'captureAreaClone';
+function buildCaptureClone(placa){
+  const controls = formularioPago.querySelectorAll('input,select');
+  const clone = formularioPago.cloneNode(true);
+  clone.removeAttribute('id');
+  clone.querySelectorAll('[id]').forEach(element => element.removeAttribute('id'));
   clone.classList.add('capture-clone');
-
-  // Copiar clases de estado de filas originales al clon
-  const origTrs = document.querySelectorAll('#tbodyDocs tr');
-  const cloneTrs = clone.querySelectorAll('#tbodyDocs tr');
-  origTrs.forEach((tr, i) => {
-    if(cloneTrs[i]) cloneTrs[i].className = tr.className;
-  });
-
-  // Reemplazar inputs con span usando los valores leídos antes del clon
-  clone.querySelectorAll('input').forEach((input, i) => {
+  clone.dataset.workflowUi = 'true';
+  clone.setAttribute('aria-hidden', 'true');
+  clone.inert = true;
+  clone.querySelectorAll('input,select').forEach((control, index) => {
     const span = document.createElement('span');
     span.className = 'capture-value';
-    span.style.display = 'block';
-    span.style.width = '100%';
-    span.textContent = inputVals[i] || '';
-    input.replaceWith(span);
+    if(control.tagName === 'SELECT'){
+      span.classList.add('center');
+      span.style.fontWeight = '700';
+    }
+    const original = controls[index];
+    span.textContent = original.id === 'placaValue' ? placa : original.value;
+    control.replaceWith(span);
   });
 
-  // Reemplazar selects con span usando los valores leídos antes del clon
-  clone.querySelectorAll('select').forEach((select, i) => {
-    const span = document.createElement('span');
-    span.className = 'capture-value center';
-    span.style.fontWeight = '700';
-    span.style.display = 'block';
-    span.style.width = '100%';
-    span.textContent = selectVals[i] || '';
-    select.replaceWith(span);
-  });
-
-  // Eliminar bolitas de color del clon para que no aparezcan en la imagen
-  clone.querySelectorAll('.cbtn').forEach(function(el){ el.remove(); });
-
-  document.body.appendChild(clone);
+  clone.querySelectorAll('.cbtn').forEach(element => element.remove());
   return clone;
+}
+
+async function capturarCuadroPago(placa){
+  const captureTarget = buildCaptureClone(placa);
+  // html2canvas 1.4.1 puede dejar su iframe si rechaza la captura.
+  const iframeSelector = 'iframe.html2canvas-container[data-html2canvas-ignore]';
+  const previousFrames = new Set(document.querySelectorAll(iframeSelector));
+  try{
+    document.body.appendChild(captureTarget);
+    return await window.html2canvas(captureTarget, {
+      backgroundColor: '#ffffff',
+      scale: 2.5,
+      useCORS: true
+    });
+  }finally{
+    captureTarget.remove();
+    document.querySelectorAll(iframeSelector).forEach(frame => {
+      if(!previousFrames.has(frame)) frame.remove();
+    });
+  }
+}
+
+function descargarExportacionPago(blob, nombre){
+  window.AutoCorWork?.assertSnapshot();
+  const link = document.createElement('a');
+  const url = URL.createObjectURL(blob);
+  try{
+    link.href = url;
+    link.download = nombre;
+    document.body.appendChild(link);
+    link.click();
+  }finally{
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 300);
+  }
 }
 
 async function exportarImagenes(placa){
@@ -1416,24 +1450,13 @@ async function exportarImagenes(placa){
 
   // ── 1. Captura del cuadro principal ──────────────────────────────────────
   setStatus('CAPTURANDO CUADRO PRINCIPAL...');
-  const captureTarget = buildCaptureClone();
-  const canvas = await html2canvas(captureTarget, {
-    backgroundColor: '#ffffff',
-    scale: 2.5,
-    useCORS: true
-  });
-  captureTarget.remove();
+  const canvas = await capturarCuadroPago(placa);
   const cuadroBlob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+  if(!cuadroBlob) throw new Error('No se pudo convertir la captura en una imagen PNG.');
 
   // ── 2a. Sin prints → PNG directo, nombre solo con la placa ───────────────
   if(supportPrints.length === 0){
-    const url = URL.createObjectURL(cuadroBlob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `${folderName}.png`;   // → "(PLACA).png"
-    document.body.appendChild(a);
-    a.click();
-    setTimeout(()=>{ URL.revokeObjectURL(url); a.remove(); }, 300);
+    descargarExportacionPago(cuadroBlob, `${folderName}.png`);
     return;
   }
 
@@ -1459,23 +1482,43 @@ async function exportarImagenes(placa){
   });
 
   const zipBlob = await zip.generateAsync({ type: 'blob' });
-  const url = URL.createObjectURL(zipBlob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = `${folderName}.zip`;    // → "(PLACA).zip"
-  document.body.appendChild(a);
-  a.click();
-  setTimeout(()=>{ URL.revokeObjectURL(url); a.remove(); }, 300);
+  descargarExportacionPago(zipBlob, `${folderName}.zip`);
 }
 
 async function guardarYExportarTodo(){
+  let guardadoConfirmado = false;
   try{
-    setStatus('GUARDANDO CUADRO EN LÍNEA...');
-    const placa = await guardarCuadroEnLinea();
+    requireUser();
+    const data = obtenerDatosPago();
+    const placa = normalizeValue(data.placaValue);
+    if(!placa) throw new Error('Debes ingresar la placa antes de guardar.');
+    data.placaValue = placa;
+    const firma = firmaDatosGuardadosPago(data);
+    const usuario = normalizeUserTag(currentUser);
+    guardadoConfirmado = pagoPendienteDeExportar?.usuario === usuario && pagoPendienteDeExportar.firma === firma;
     const conPrints = supportPrints.length > 0;
+    const bibliotecaFaltante = typeof window.html2canvas !== 'function' ? 'html2canvas'
+      : conPrints && typeof window.JSZip !== 'function' ? 'JSZip' : '';
+    if(bibliotecaFaltante){
+      const mensaje = 'No se cargó la biblioteca de exportación (' + bibliotecaFaltante + ').';
+      throw new Error(mensaje + (guardadoConfirmado ? '' : ' No se inició el guardado.')
+        + ' Tu formulario sigue abierto. Si necesitas recargar, recupera el trabajo desde Borradores.');
+    }
+    window.AutoCorWork?.assertSnapshot();
+    if(!guardadoConfirmado){
+      // Un intento con otros datos deja sin efecto la confirmación anterior.
+      pagoPendienteDeExportar = null;
+      setStatus('GUARDANDO CUADRO EN LÍNEA...');
+      const resp = await apiCall('savePago', { data });
+      if(resp?.ok !== true) throw new Error(resp?.message || 'No se recibió confirmación del guardado.');
+      pagoPendienteDeExportar = { usuario, firma };
+      guardadoConfirmado = true;
+      aplicarPagoGuardado(resp);
+    }
+    window.AutoCorWork?.assertSnapshot();
     setStatus(conPrints ? 'CUADRO GUARDADO. PREPARANDO ZIP...' : 'CUADRO GUARDADO. PREPARANDO IMAGEN...');
-    if(window.AutoCorWork) window.AutoCorWork.assertSnapshot();
     await exportarImagenes(placa);
+    pagoPendienteDeExportar = null;
     setStatus(
       conPrints
         ? 'PROCESO COMPLETO: CUADRO GUARDADO Y ZIP DESCARGADO'
@@ -1484,8 +1527,13 @@ async function guardarYExportarTodo(){
     );
   }catch(err){
     console.error(err);
-    setStatus(err.message || 'NO SE PUDO COMPLETAR EL PROCESO', true);
-    alert(err.message || 'No se pudo completar el proceso.');
+    const detalle = err?.message || String(err || 'No se pudo completar el proceso.');
+    const mensaje = guardadoConfirmado
+      ? 'CUADRO GUARDADO. NO SE PUDO EXPORTAR. ' + detalle
+        + ' Pulsa Guardar + Exportar de nuevo en esta pestaña para recuperar la descarga con los mismos datos.'
+      : detalle;
+    setStatus(mensaje, true);
+    alert(mensaje);
   }
 }
 

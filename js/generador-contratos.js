@@ -107,11 +107,8 @@
 
   function recopilarDatos(extra){
     var ciudadContrato = String(extra.domicilio || '').trim().toUpperCase();
-    var firmaIntermediario = ciudadContrato === 'GUAYAQUIL'
-      ? 'AUTOCOR-AUTOPLAZA S.A.S.'
-      : ciudadContrato === 'QUITO' ? 'AUTOCOR AUTOEVOLUCION S.A.S.' : '';
-    if(!firmaIntermediario){
-      throw new Error('Selecciona Quito o Guayaquil para asignar el pie de firma del intermediario.');
+    if(ciudadContrato !== 'QUITO' && ciudadContrato !== 'GUAYAQUIL'){
+      throw new Error('Selecciona Quito o Guayaquil como domicilio.');
     }
     var datos = global._contratosData || {};
     var flujo = global._contratosFlujo || {};
@@ -193,7 +190,6 @@
       ESTADO_CIVIL_PROP:    estadoCivil|| '___________',
       NACIONALIDAD_PROP:    nacionalidad,
       DOMICILIO_PROP:       String(extra.domicilio || '').trim(),
-      INTERMEDIARIO_FIRMA:  firmaIntermediario,
       TELEFONO_PROP:        extra.telefonoProp || '___________',
       EMAIL_PROP:           extra.emailProp    || '___________',
 

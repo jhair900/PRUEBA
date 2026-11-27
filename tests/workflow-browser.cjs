@@ -18,7 +18,14 @@ try {for(const file of ['contratos.html','liquidacion.html','pagos.html','ventas
  await page.getByRole('button',{name:'Borradores',exact:true}).click();await page.getByRole('button',{name:'Recuperar',exact:true}).click();await page.waitForTimeout(400);
  assert.equal(await page.evaluate(file=>file==='contratos.html'?window._contratosData.matricula.propietario:document.getElementById(file==='liquidacion.html'?'cliente':'clienteValue').value,file),'MUÑOZ PEÑA');
  if(file==='pagos.html'||file==='ventas.html'){
-  const saved=await page.evaluate(async file=>{let sent,exported;AutoCorApi.postJson=async(_,body)=>{sent=structuredClone(body.data);return {ok:true,data:body.data};};window.exportarImagenes=async()=>{exported=file==='pagos.html'?obtenerDatosPago():obtenerDatosVenta();};await guardarYExportarTodo();return {sent,exported};},file);
+  const saved=await page.evaluate(async file=>{
+   let sent,exported;
+   AutoCorApi.postJson=async(_,body)=>{sent=structuredClone(body.data);return {ok:true,data:body.data};};
+   window.html2canvas=()=>{throw Error('La captura está simulada en esta prueba');};
+   window.JSZip=class {};
+   window.exportarImagenes=async()=>{exported=file==='pagos.html'?obtenerDatosPago():obtenerDatosVenta();};
+   await guardarYExportarTodo();return {sent,exported};
+  },file);
   assert.ok(saved.exported,'La operación real debe exportar');assert.equal(saved.sent.clienteValue,saved.exported.clienteValue);assert.deepEqual(saved.sent.docs,saved.exported.docs);
  }
  const result=await page.evaluate(async()=>{let calls=0;window.__unlock=null;const work=AutoCorWork.run('Prueba',async()=>{calls++;await new Promise(r=>window.__unlock=r);});await new Promise(r=>setTimeout(r,100));await AutoCorWork.run('Doble',()=>calls++);const inert=[...document.body.children].filter(e=>!e.dataset.workflowUi).some(e=>e.inert);window.__unlock();await work;return {calls,inert,busy:AutoCorWork.busy};});assert.equal(result.calls,1);assert.ok(result.inert);assert.equal(result.busy,false);
