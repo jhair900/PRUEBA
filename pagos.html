@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta name="autocor-version" content="20261028T161839136537Z">
-<script src="js/auto-update.js?v=20261028T161839136537Z"></script>
+<meta name="autocor-version" content="20261201-cursor-2">
+<script src="js/auto-update.js?v=20261201-cursor-2"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AUTOCOR | Pagos</title>
@@ -1581,6 +1581,8 @@ else setStatus('SESIÓN RECUPERADA');
 try{
   const pre = sessionStorage.getItem('autocor_placa_preload');
   if(pre){
+    // Una búsqueda precargada ya contiene trabajo que una actualización debe respetar.
+    window.dispatchEvent(new Event('autocor-draft-changed'));
     sessionStorage.removeItem('autocor_placa_preload');
     setTimeout(async function(){
       const inp = document.getElementById('placaValue');
